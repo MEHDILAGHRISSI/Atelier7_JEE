@@ -27,7 +27,7 @@ services:
   # Backend Spring Boot
   backend:
     build:
-      context: ./Atelier7
+      context: ./backendemploye/Atelier7
       dockerfile: Dockerfile
     container_name: employees-backend
     environment:

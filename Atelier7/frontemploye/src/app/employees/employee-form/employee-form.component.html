@@ -3,58 +3,188 @@
     <h1>{{ mode === 'create' ? 'Ajouter un employé' : 'Modifier un employé' }}</h1>
     <p>Renseignez les informations obligatoires, puis validez le formulaire.</p>
   </div>
-  <a routerLink="/employees" class="btn ghost">Retour à la liste</a>
+  <a routerLink="/employees" class="btn ghost">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Retour à la liste
+  </a>
 </section>
 
-<div class="card">
-  <div *ngIf="isLoading" class="state">Chargement des informations...</div>
+<div class="card form-card">
+  <div *ngIf="isLoading" class="state loading">
+    <div class="spinner"></div>
+    <p>Chargement des informations...</p>
+  </div>
+
   <div *ngIf="!isLoading">
-    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <label>
-        Prénom
-        <input formControlName="firstName" type="text" />
-        <span class="error" *ngIf="form.controls.firstName.touched && form.controls.firstName.hasError('required')">
-          Le prénom est obligatoire.
-        </span>
-      </label>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="modern-form">
 
-      <label>
-        Nom
-        <input formControlName="lastName" type="text" />
-        <span class="error" *ngIf="form.controls.lastName.touched && form.controls.lastName.hasError('required')">
-          Le nom est obligatoire.
-        </span>
-      </label>
+      <div class="form-row">
+        <div class="form-group"
+             [class.has-error]="form.controls.firstName.touched && form.controls.firstName.invalid"
+             [class.has-success]="form.controls.firstName.touched && form.controls.firstName.valid">
+          <label for="firstName">
+            Prénom <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input
+              id="firstName"
+              formControlName="firstName"
+              type="text"
+              placeholder="Ex: Ahmed"
+              autocomplete="given-name" />
+            <svg *ngIf="form.controls.firstName.touched && form.controls.firstName.valid"
+                 xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="validation-icon success">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="error-message" *ngIf="form.controls.firstName.touched && form.controls.firstName.hasError('required')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Le prénom est obligatoire.
+          </span>
+        </div>
 
-      <label>
-        Email
-        <input formControlName="email" type="email" />
-        <span class="error" *ngIf="form.controls.email.touched && form.controls.email.hasError('required')">
+        <div class="form-group"
+             [class.has-error]="form.controls.lastName.touched && form.controls.lastName.invalid"
+             [class.has-success]="form.controls.lastName.touched && form.controls.lastName.valid">
+          <label for="lastName">
+            Nom <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input
+              id="lastName"
+              formControlName="lastName"
+              type="text"
+              placeholder="Ex: Benjelloun"
+              autocomplete="family-name" />
+            <svg *ngIf="form.controls.lastName.touched && form.controls.lastName.valid"
+                 xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="validation-icon success">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="error-message" *ngIf="form.controls.lastName.touched && form.controls.lastName.hasError('required')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Le nom est obligatoire.
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group"
+           [class.has-error]="form.controls.email.touched && form.controls.email.invalid"
+           [class.has-success]="form.controls.email.touched && form.controls.email.valid">
+        <label for="email">
+          Email <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <input
+            id="email"
+            formControlName="email"
+            type="email"
+            placeholder="exemple@entreprise.ma"
+            autocomplete="email" />
+          <svg *ngIf="form.controls.email.touched && form.controls.email.valid"
+               xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="validation-icon success">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <span class="error-message" *ngIf="form.controls.email.touched && form.controls.email.hasError('required')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
           L'email est obligatoire.
         </span>
-        <span class="error" *ngIf="form.controls.email.touched && form.controls.email.hasError('email')">
+        <span class="error-message" *ngIf="form.controls.email.touched && form.controls.email.hasError('email')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
           Format d'email invalide.
         </span>
-      </label>
+      </div>
 
-      <label>
-        Salaire
-        <input formControlName="salary" type="number" step="0.01" />
-        <span class="error" *ngIf="form.controls.salary.touched && form.controls.salary.hasError('required')">
+      <div class="form-group"
+           [class.has-error]="form.controls.salary.touched && form.controls.salary.invalid"
+           [class.has-success]="form.controls.salary.touched && form.controls.salary.valid">
+        <label for="salary">
+          Salaire (MAD) <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <input
+            id="salary"
+            formControlName="salary"
+            type="number"
+            step="0.01"
+            placeholder="Ex: 8500.00" />
+          <svg *ngIf="form.controls.salary.touched && form.controls.salary.valid"
+               xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="validation-icon success">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <span class="error-message" *ngIf="form.controls.salary.touched && form.controls.salary.hasError('required')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
           Le salaire est obligatoire.
         </span>
-        <span class="error" *ngIf="form.controls.salary.touched && form.controls.salary.hasError('min')">
+        <span class="error-message" *ngIf="form.controls.salary.touched && form.controls.salary.hasError('min')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
           Le salaire doit être positif.
         </span>
-      </label>
+      </div>
 
-      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <div class="alert error" *ngIf="errorMessage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+        {{ errorMessage }}
+      </div>
 
-      <div class="actions">
-        <button type="submit" class="btn primary" [disabled]="isSaving">
-          {{ isSaving ? 'Enregistrement...' : (mode === 'create' ? 'Créer' : 'Mettre à jour') }}
+      <div class="form-actions">
+        <button type="submit" class="btn primary large" [disabled]="isSaving || form.invalid">
+          <svg *ngIf="!isSaving" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <div *ngIf="isSaving" class="spinner-small"></div>
+          {{ isSaving ? 'Enregistrement...' : (mode === 'create' ? 'Créer l\'employé' : 'Mettre à jour') }}
         </button>
-        <a routerLink="/employees" class="btn ghost">Annuler</a>
+        <a routerLink="/employees" class="btn ghost large">Annuler</a>
       </div>
     </form>
   </div>

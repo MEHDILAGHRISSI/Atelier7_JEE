@@ -3,12 +3,8 @@ FROM maven:3.9-eclipse-temurin-25 AS build
 
 WORKDIR /app
 
-# Copier les fichiers de configuration Maven
+# Copier le POM et télécharger les dépendances
 COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
-
-# Télécharger les dépendances (cache layer)
 RUN mvn dependency:go-offline -B
 
 # Copier le code source
@@ -34,4 +30,3 @@ ENV JAVA_OPTS="-Xmx512m -Xms256m"
 
 # Commande de démarrage
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
-

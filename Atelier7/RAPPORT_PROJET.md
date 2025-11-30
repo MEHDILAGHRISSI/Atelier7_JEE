@@ -4,7 +4,7 @@
 
 Application full-stack de gestion des employés avec authentification JWT, développée avec **Spring Boot** (backend) et **Angular 19** (frontend).
 
-**Auteur :** ESSALHI SALMA  
+**Auteur :** Mehdi LAGHRISSI 
 **Date :** Novembre 2025
 
 ---
@@ -13,11 +13,11 @@ Application full-stack de gestion des employés avec authentification JWT, déve
 
 ```
 ┌─────────────────┐         HTTP/REST         ┌─────────────────┐
-│                 │◄──────────────────────────►│                 │
-│  Angular 19     │    JWT Authentication      │  Spring Boot 4   │
-│  (Frontend)     │                            │  (Backend)       │
-│  Port: 4200     │                            │  Port: 8080      │
-└─────────────────┘                            └─────────────────┘
+│                 │◄─────────────────────────►│                 │
+│  Angular 19     │    JWT Authentication     │  Spring Boot 4  │
+│  (Frontend)     │                           │  (Backend)      │
+│  Port: 4200     │                           │  Port: 8080     │
+└─────────────────┘                           └─────────────────┘
                                                          │
                                                          ▼
                                                 ┌─────────────────┐
